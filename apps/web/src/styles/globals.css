@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-base: #050505;
+    --bg-elevated: #0d0d0f;
+    --bg-glass: rgba(255, 255, 255, 0.04);
+    --border-subtle: rgba(255, 255, 255, 0.08);
+    --border-strong: rgba(255, 255, 255, 0.14);
+    --text-primary: #f4f4f5;
+    --text-secondary: #a1a1aa;
+    --text-muted: #71717a;
+    --accent: #7c5cff;
+    --accent-glow: rgba(124, 92, 255, 0.2);
+    color-scheme: dark;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    background-color: var(--bg-base);
+    color: var(--text-primary);
+    font-family:
+      "Inter",
+      "InterVariable",
+      ui-sans-serif,
+      system-ui,
+      sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: var(--accent-glow);
+    color: var(--text-primary);
+  }
+
+  /* Subtle near-black radial wash so the background isn't dead-flat. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(
+        80% 50% at 100% 0%,
+        rgba(124, 92, 255, 0.07) 0%,
+        transparent 60%
+      ),
+      radial-gradient(
+        60% 40% at 0% 100%,
+        rgba(124, 92, 255, 0.04) 0%,
+        transparent 60%
+      );
+    z-index: -1;
+  }
+
+  /* Tame the markdown editor's default light theme. */
+  .w-md-editor,
+  .w-md-editor-text {
+    background: transparent !important;
+    color: var(--text-primary) !important;
+  }
+}
+
+@layer utilities {
+  .glass {
+    background-color: var(--bg-glass);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+  }
+
+  .ring-accent {
+    box-shadow:
+      0 0 0 1px var(--border-subtle),
+      0 8px 32px var(--accent-glow);
+  }
+
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background: var(--border-subtle);
+    border-radius: 9999px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+    background: var(--border-strong);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
